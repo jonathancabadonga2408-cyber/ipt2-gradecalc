@@ -8,7 +8,7 @@ It computes a final grade (30% prelim, 30% midterm, 40% finals) and a PASSED/FAI
 
 ## Team
 
-Team description: ( Team GradeCalc builds reliable Python grading tools for IT 316)
+Team description: (Team description: Partner B edited this exact line locally.)
 
 | Role      | Name | GitHub username |
 |-----------|------|-----------------|

@@ -40,19 +40,34 @@ def test_compute_final_grade_all_hundreds():
     assert compute_final_grade(100, 100, 100) == pytest.approx(100.0)
 
 
-# ---------------------------------------------------------------------
-# TODO 3 – THE PASSING BOUNDARY (remark)
-#   74.99 -> ?    75 -> ?    (and maybe 75.01, 0, 100)
-# ---------------------------------------------------------------------
+@pytest.mark.parametrize(
+    "final_grade, expected_remark",
+    [
+        (74.99, "FAILED"),
+        (75.0, "PASSED"),
+        (75.01, "PASSED"),
+        (0.0, "FAILED"),
+        (100.0, "PASSED"),
+    ],
+)
+def test_remark_boundaries(final_grade, expected_remark):
+    assert remark(final_grade) == expected_remark
 
 
-# ---------------------------------------------------------------------
-# TODO 4 – INVALID SCORES
-#   Scores below 0 or above 100 must raise ValueError.
-#   Check each position (prelim, midterm, finals), e.g. -1 and 101.
-#       with pytest.raises(ValueError):
-#           compute_final_grade(...)
-# ---------------------------------------------------------------------
+@pytest.mark.parametrize(
+    "prelim, midterm, finals",
+    [
+        (-1, 80, 80),     # prelim below 0
+        (101, 80, 80),    # prelim above 100
+        (80, -0.1, 80),   # midterm below 0
+        (80, 100.5, 80),  # midterm above 100
+        (80, 80, -5),     # finals below 0
+        (80, 80, 150),    # finals above 100
+    ],
+)
+def test_compute_final_grade_invalid_scores(prelim, midterm, finals):
+    with pytest.raises(ValueError, match="Scores must be 0-100"):
+        compute_final_grade(prelim, midterm, finals)
 
 
 # ---------------------------------------------------------------------
